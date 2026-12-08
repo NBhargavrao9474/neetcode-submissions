@@ -1,0 +1,18 @@
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] result = new int[n];
+
+        int leftP=1;
+        for(int i=0; i < n; i++){
+            result[i]=leftP;
+            leftP*=nums[i];
+        }
+        int rightP = 1;
+        for(int i = n-1; i>=0;i--){
+            result[i]*=rightP;
+            rightP*=nums[i];
+        }
+        return result;
+    }
+}  
